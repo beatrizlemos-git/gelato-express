@@ -1,0 +1,13 @@
+{
+  "name": "gelato-express-microservicos",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Sistema distribuído Gelato Express - MS Produtos, MS Pedidos e Frontend React",
+  "scripts": {
+    "install:all": "npm --prefix ms-produtos install && npm --prefix ms-pedidos install && npm --prefix frontend install",
+    "dev": "npx concurrently -n \"MS-PRODUTOS,MS-PEDIDOS,FRONTEND\" -c \"blue,green,cyan\" \"npm --prefix ms-produtos start\" \"npm --prefix ms-pedidos start\" \"npm --prefix frontend run dev\""
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2"
+  }
+}

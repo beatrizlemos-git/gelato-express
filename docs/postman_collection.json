@@ -1,0 +1,216 @@
+{
+  "info": {
+    "name": "Gelato Express - APIs Microserviços (DSW 3)",
+    "description": "Coleção de endpoints dos microsserviços MS Produtos (:3001) e MS Pedidos (:3002) com payloads de exemplo e cenários de erro.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "MS Produtos (:3001)",
+      "item": [
+        {
+          "name": "Cadastrar Produto (POST /produtos)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nome\": \"Gelato de Pistache\",\n  \"preco\": 16.5,\n  \"descricao\": \"Gelato artesanal cremoso feito com pistache siciliano\",\n  \"estoque\": 20\n}"
+            },
+            "url": {
+              "raw": "http://localhost:3001/produtos",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3001",
+              "path": [
+                "produtos"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Listar Todos os Produtos (GET /produtos)",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "http://localhost:3001/produtos",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3001",
+              "path": [
+                "produtos"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Buscar Produto por ID (GET /produtos/:id)",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "http://localhost:3001/produtos/{{produtoId}}",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3001",
+              "path": [
+                "produtos",
+                "{{produtoId}}"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "MS Pedidos (:3002)",
+      "item": [
+        {
+          "name": "Criar Pedido - Sucesso (POST /pedidos)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"produtoId\": \"{{produtoId}}\",\n  \"quantidade\": 2\n}"
+            },
+            "url": {
+              "raw": "http://localhost:3002/pedidos",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3002",
+              "path": [
+                "pedidos"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Criar Pedido - Erro Produto Inexistente (POST /pedidos)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"produtoId\": \"00000000-0000-0000-0000-000000000000\",\n  \"quantidade\": 1\n}"
+            },
+            "url": {
+              "raw": "http://localhost:3002/pedidos",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3002",
+              "path": [
+                "pedidos"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Criar Pedido - Erro Estoque Insuficiente (POST /pedidos)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"produtoId\": \"{{produtoId}}\",\n  \"quantidade\": 9999\n}"
+            },
+            "url": {
+              "raw": "http://localhost:3002/pedidos",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3002",
+              "path": [
+                "pedidos"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Listar Todos os Pedidos (GET /pedidos)",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "http://localhost:3002/pedidos",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3002",
+              "path": [
+                "pedidos"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Buscar Pedido por ID (GET /pedidos/:id)",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "http://localhost:3002/pedidos/{{pedidoId}}",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3002",
+              "path": [
+                "pedidos",
+                "{{pedidoId}}"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Cancelar Pedido (PATCH /pedidos/:id/cancelar)",
+          "request": {
+            "method": "PATCH",
+            "url": {
+              "raw": "http://localhost:3002/pedidos/{{pedidoId}}/cancelar",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3002",
+              "path": [
+                "pedidos",
+                "{{pedidoId}}",
+                "cancelar"
+              ]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}
